@@ -1,0 +1,66 @@
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Luxury dynamic gradients motion */
+@keyframes aurora {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-aurora {
+  background-size: 400% 400%;
+  animation: aurora 25s ease infinite;
+}
+
+/* Glass Reflection Shine/Sweep Effect */
+@keyframes glass-sweep {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(200%) rotate(25deg); }
+}
+
+.animate-glass-sweep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+}
+
+.group:hover .animate-glass-sweep {
+  animation: glass-sweep 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Liquid morphing blobs keyframes */
+@keyframes liquidMorph {
+  0%, 100% {
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    border-radius: 70% 30% 52% 48% / 60% 40% 60% 40%;
+    transform: translate(15px, -20px) rotate(4deg);
+  }
+  66% {
+    border-radius: 28% 72% 37% 63% / 40% 60% 40% 60%;
+    transform: translate(-10px, 15px) rotate(-3deg);
+  }
+}
+
+.animate-liquid-morph {
+  animation: liquidMorph 16s ease-in-out infinite;
+}
